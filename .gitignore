@@ -1,0 +1,6 @@
+.env
+venv
+
+tempCodeRunnerFile.python
+__pycache__
+.ipynb_checkpoints
