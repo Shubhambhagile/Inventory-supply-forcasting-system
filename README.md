@@ -1,199 +1,163 @@
-# Inventory Supply Forecasting System
+Smart Inventory Forecasting System
+🚀 Overview
 
-Feature sales predictions for intelligent inventory management and supply chain optimization.
+Smart Inventory Forecasting System is an AI-powered inventory management application that predicts product demand and recommends optimized inventory orders using Machine Learning.
 
-## 📋 Overview
+The project combines:
 
-The **Inventory Supply Forecasting System** is a machine learning-based solution designed to predict product sales and optimize inventory levels. This system helps businesses:
+📊 Machine Learning Forecasting
+⚡ FastAPI Backend
+🎨 Streamlit Dashboard
+🗄️ MySQL Database
+🔐 Secure API Authentication
+📈 Interactive Analytics
 
-- **Forecast demand** accurately using advanced ML models
-- **Optimize inventory** levels to reduce costs and stockouts
-- **Analyze sales patterns** to identify trends and seasonality
-- **Support supply chain decisions** with data-driven insights
+This system helps businesses reduce:
 
-## 🎯 Features
-
-- 📊 **Sales Forecasting** - Predict future sales using historical data
-- 📈 **Trend Analysis** - Identify patterns, seasonality, and anomalies
-- 💾 **Inventory Optimization** - Recommend optimal stock levels
-- 📉 **Performance Metrics** - Evaluate model accuracy and reliability
-- 🔄 **Data Processing** - Handle data cleaning, preprocessing, and feature engineering
-
-## 🏗️ Project Structure
-
-```
-Inventory-supply-forcasting-system/
-├── README.md                          # Project documentation
-├── notebooks/
-│   ├── exploratory_analysis.ipynb     # Data exploration and visualization
-│   ├── feature_engineering.ipynb      # Feature creation and selection
-│   ├── model_training.ipynb           # Model development and training
-│   └── forecasting.ipynb              # Sales predictions and evaluation
+Overstocking
+Stock shortages
+Inventory waste
+Manual forecasting efforts
+✨ Features
+🔮 AI-Based Demand Prediction
+📦 Safety Stock Calculation
+🛒 Recommended Inventory Order Quantity
+🏪 Store-wise Inventory Analysis
+📈 Interactive Dashboard & Charts
+🔐 Secure API Key Authentication
+🗄️ Database Storage for Predictions
+📊 Sales Trend Visualization
+🎯 Model Performance Metrics
+🌐 REST API Integration
+🛠️ Tech Stack
+Frontend
+Python
+Streamlit
+Plotly
+Backend
+FastAPI
+Pydantic
+Machine Learning
+Scikit-learn
+Pandas
+NumPy
+Joblib
+Database
+MySQL
+Security
+API Key Authentication
+dotenv
+📂 Project Structure
+inventory_project/
+│
+├── models/
+│   └── inventory_model.pkl
+│
 ├── src/
-│   ├── preprocessing.py               # Data cleaning and preparation
-│   ├── features.py                    # Feature engineering utilities
-│   ├── models.py                      # Machine learning models
-│   └── utils.py                       # Helper functions
-├── data/
-│   ├── raw/                           # Original data files
-│   ├── processed/                     # Cleaned and processed data
-│   └── predictions/                   # Model predictions and results
-└── requirements.txt                   # Python dependencies
-```
+│   ├── app.py
+│   ├── api.py
+│   ├── database.py
+│   └── requirements.txt
+│
+├── .env
+├── README.md
+└── predictions.db
+⚙️ Installation
+1️⃣ Clone Repository
+git clone https://github.com/your-username/smart-inventory-forecasting.git
+2️⃣ Navigate to Project
+cd smart-inventory-forecasting
+3️⃣ Create Virtual Environment
+python -m venv venv
 
-## 🛠️ Technology Stack
+Activate environment:
 
-- **Python 3.7+** - Core programming language
-- **Jupyter Notebook** - Interactive development and analysis
-- **Pandas** - Data manipulation and analysis
-- **NumPy** - Numerical computations
-- **Scikit-learn** - Machine learning algorithms
-- **Matplotlib / Seaborn** - Data visualization
-- **Statsmodels** - Time series analysis
+Windows
+venv\Scripts\activate
+Linux/Mac
+source venv/bin/activate
+4️⃣ Install Dependencies
+pip install -r requirements.txt
+🔐 Environment Variables
 
-## 📊 Language Composition
+Create .env file:
 
-- **Jupyter Notebook**: 86.7%
-- **Python**: 13.3%
+INVENTORY_API_KEY=your_secret_api_key
+🗄️ Database Setup
 
-## 🚀 Getting Started
+Create MySQL database table:
 
-### Prerequisites
+CREATE TABLE predictions (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    store_name VARCHAR(255),
+    item_name VARCHAR(255),
+    predicted_sales FLOAT,
+    safety_stock FLOAT,
+    total_recommended_order FLOAT,
+    prediction_date DATETIME
+);
+▶️ Run FastAPI Server
+uvicorn api:app --reload
 
-- Python 3.7 or higher
-- pip or conda package manager
-- Jupyter Notebook
+API runs on:
 
-### Installation
+http://127.0.0.1:8000
+▶️ Run Streamlit Dashboard
+streamlit run app.py
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Shubhambhagile/Inventory-supply-forcasting-system.git
-   cd Inventory-supply-forcasting-system
-   ```
+Dashboard runs on:
 
-2. **Create a virtual environment** (recommended)
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
+http://localhost:8501
+📊 Machine Learning Features
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+The model uses:
 
-4. **Launch Jupyter Notebook**
-   ```bash
-   jupyter notebook
-   ```
+Store Information
+Item Information
+Historical Sales
+Rolling Mean Sales
+Lag Features
+Seasonal Demand Patterns
+📈 Dashboard Preview
+Features Available
+📦 Inventory Forecasting
+📊 Analytics Dashboard
+📉 Demand Trends
+🎯 Model Accuracy Metrics
+🔐 Authentication System
+🔮 Prediction Outputs
 
-## 📝 Usage
+The system predicts:
 
-### 1. Data Preparation
-- Place your sales data in the `data/raw/` directory
-- Run the preprocessing notebook or script to clean and format data
+Forecasted Demand
+Safety Stock
+Recommended Order Quantity
+🧠 Real-World Use Cases
 
-### 2. Exploratory Analysis
-- Open `notebooks/exploratory_analysis.ipynb`
-- Analyze historical sales data, identify patterns, and visualize trends
+This project can be used by:
 
-### 3. Feature Engineering
-- Execute `notebooks/feature_engineering.ipynb`
-- Create relevant features for machine learning models
+Retail Stores
+E-commerce Platforms
+Warehouses
+Supply Chain Companies
+Supermarkets
+Electronics Stores
+🔐 API Security
 
-### 4. Model Training
-- Run `notebooks/model_training.ipynb`
-- Train and evaluate different forecasting models
-- Select the best performing model
+The backend API is protected using:
 
-### 5. Generate Forecasts
-- Use `notebooks/forecasting.ipynb`
-- Generate sales predictions for future periods
-- Analyze forecast accuracy and confidence intervals
+API Key Authentication
+Environment Variables
+FastAPI Dependency Validation
+📌 Future Improvements
+Docker Deployment
+Cloud Deployment (AWS/Azure)
+Real-Time Sales Integration
+Multi-User Authentication
+Advanced Deep Learning Forecasting
+Power BI Integration
+Automated Supplier Notifications
+👨‍💻 Author
+Shubham Bhagile
 
-## 🔍 Key Components
-
-### Data Processing
-- Handle missing values and outliers
-- Normalize and scale features
-- Create time-series features (lag, rolling averages, etc.)
-
-### Models
-- Time Series Models (ARIMA, Exponential Smoothing)
-- Machine Learning Regressors (Linear Regression, Random Forest, XGBoost)
-- Deep Learning Models (LSTM for sequential patterns)
-
-### Evaluation Metrics
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- Mean Absolute Percentage Error (MAPE)
-- R² Score
-
-## 📦 Dependencies
-
-Key packages included in `requirements.txt`:
-- pandas
-- numpy
-- scikit-learn
-- statsmodels
-- matplotlib
-- seaborn
-- jupyter
-- xgboost (optional, for advanced models)
-
-## 🎓 Use Cases
-
-1. **Retail & E-commerce** - Predict product demand and optimize stock levels
-2. **Manufacturing** - Plan production schedules based on sales forecasts
-3. **Warehousing** - Optimize warehouse inventory and reduce holding costs
-4. **Supply Chain** - Improve supply chain planning and efficiency
-
-## 📈 Expected Outcomes
-
-- Accurate sales predictions for inventory planning
-- Reduced stockouts and overstock situations
-- Improved cash flow through optimized inventory
-- Data-driven decision making for supply chain management
-
-## 🐛 Troubleshooting
-
-**Issue**: Jupyter notebook not found
-- **Solution**: `pip install jupyter`
-
-**Issue**: Missing dependencies
-- **Solution**: `pip install -r requirements.txt`
-
-**Issue**: Data file not loading
-- **Solution**: Ensure data is in the `data/raw/` directory with correct format
-
-## 📚 Additional Resources
-
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
-- [Scikit-learn Guide](https://scikit-learn.org/stable/)
-- [Statsmodels Time Series](https://www.statsmodels.org/stable/tsa.html)
-- [Jupyter Documentation](https://jupyter.org/documentation)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature suggestions.
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 👤 Author
-
-**Shubham Bhagile**
-- GitHub: [@Shubhambhagile](https://github.com/Shubhambhagile)
-
-## 💬 Support
-
-For questions or support, please open an [issue](https://github.com/Shubhambhagile/Inventory-supply-forcasting-system/issues) on GitHub.
-
----
-
-**Last Updated**: May 15, 2026
-
-Made with ❤️ for better inventory management
+Aspiring Data Scientist | Machine Learning Enthusiast | Python Developer
